@@ -5,3 +5,4 @@ theme/keycloak/*
 theme/keycloak.v2/*
 META-INF
 org.keycloak.keycloak-themes-*.jar
+.DS_Store

@@ -1,0 +1,321 @@
+/* HAWK look for the keycloak.v2 login theme.
+   Only restyles the stock markup, see footer.ftl for the single template override. */
+
+@font-face {
+    font-family: "Fira Sans";
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/fira-sans-400.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Fira Sans";
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/fira-sans-500.woff2") format("woff2");
+}
+
+:root {
+    --hawk-blue: #2f2abf;
+    --hawk-blue-dark: #262299;
+    --hawk-grey: #575756;
+    --hawk-line: #8a8a89; /* darker than HAWK's #ababab for 3:1 contrast on white */
+    --hawk-error: #c50f0f;
+    --hawk-footer-height: 6.5rem;
+
+    --pf-v5-global--FontFamily--text: "Fira Sans", sans-serif;
+    --pf-v5-global--FontFamily--heading: "Fira Sans", sans-serif;
+    --pf-v5-global--FontWeight--bold: 500;
+    --pf-v5-global--Color--100: var(--hawk-grey);
+    --pf-v5-global--Color--200: var(--hawk-grey);
+    --pf-v5-global--primary-color--100: var(--hawk-blue);
+    --pf-v5-global--primary-color--200: var(--hawk-blue-dark);
+    --pf-v5-global--link--Color: var(--hawk-blue);
+    --pf-v5-global--link--Color--hover: var(--hawk-blue-dark);
+    --pf-v5-global--danger-color--100: var(--hawk-error);
+}
+
+/* Page background */
+
+.login-pf body {
+    background: var(--hawk-blue);
+    font-family: "Fira Sans", sans-serif;
+}
+
+.login-pf body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("../img/background.jpg") center / cover no-repeat;
+    filter: saturate(0%) opacity(25%);
+}
+
+/* Page layout, mobile first: logo on top, card and footer flush with the bottom */
+
+.pf-v5-c-login {
+    position: relative;
+    display: block;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0;
+    background: none;
+}
+
+.pf-v5-c-login__container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+.pf-v5-c-login__header {
+    padding: 25px;
+    margin: 0;
+}
+
+#kc-header-wrapper {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    letter-spacing: 0;
+}
+
+#kc-header-wrapper a {
+    display: block;
+    height: 50px;
+    aspect-ratio: 380 / 173;
+    background: url("../img/logo-hawk.png") left center / contain no-repeat;
+    overflow: hidden;
+    text-indent: 110%;
+    white-space: nowrap;
+}
+
+#kc-header-wrapper a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.pf-v5-c-login__main {
+    position: static;
+    width: 100%;
+    margin: auto 0 0;
+    background: #fff;
+    color: var(--hawk-grey);
+    border-radius: 40px 40px 0 0;
+    box-shadow: none;
+}
+
+.pf-v5-c-login__main-header {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1.25rem;
+    padding: 32px 25px 16px;
+    border-top: 0;
+}
+
+.pf-v5-c-login__main-header .pf-v5-c-title {
+    width: 100%;
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--hawk-grey);
+    text-align: start;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+
+.pf-v5-c-login__main-header-utilities {
+    width: 100%;
+    margin: 0;
+}
+
+.pf-v5-c-login__main-body {
+    padding: 8px 25px 32px;
+}
+
+/* The social provider list reuses the body class inside the card body */
+#kc-social-providers .pf-v5-c-login__main-body {
+    padding-top: 0;
+}
+
+/* Form controls */
+
+.pf-v5-c-form__label-text {
+    color: var(--hawk-grey);
+}
+
+.pf-v5-c-form-control {
+    --pf-v5-c-form-control--before--BorderWidth: 0;
+    --pf-v5-c-form-control--after--BorderWidth: 0;
+    min-height: 44px;
+    border: 1px solid var(--hawk-line);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after {
+    display: none;
+}
+
+.pf-v5-c-form-control > :is(input, select, textarea) {
+    min-height: 42px;
+    padding-inline: 14px;
+    font-size: 1rem;
+    color: var(--hawk-grey);
+    border-radius: 10px;
+}
+
+.pf-v5-c-form-control > :is(input, select, textarea):focus-visible {
+    outline: none;
+}
+
+.pf-v5-c-form-control:focus-within {
+    border-color: var(--hawk-blue);
+    outline: 2px solid var(--hawk-blue);
+    outline-offset: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.pf-v5-c-form-control.pf-m-error {
+    border-color: var(--hawk-error);
+}
+
+/* Password field and its visibility button share one outline */
+.pf-v5-c-input-group {
+    border-radius: 10px;
+}
+
+.pf-v5-c-input-group__item.pf-m-fill:not(:last-child) .pf-v5-c-form-control {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control {
+    min-height: 44px;
+    border: 1px solid var(--hawk-line);
+    border-inline-start: 0;
+    border-radius: 0;
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+    color: var(--hawk-grey);
+}
+
+.pf-v5-c-button.pf-m-control::after {
+    display: none;
+}
+
+.pf-v5-c-button {
+    border-radius: 8px;
+}
+
+.pf-v5-c-button::after {
+    border-radius: 8px;
+}
+
+.pf-v5-c-button:is(.pf-m-primary, .pf-m-secondary, .pf-m-tertiary) {
+    min-height: 44px;
+    font-size: 1.125rem;
+}
+
+.pf-v5-c-button:focus-visible,
+.hawk-footer a:focus-visible,
+.pf-v5-c-login__main a:focus-visible {
+    outline: 2px solid var(--hawk-blue);
+    outline-offset: 2px;
+}
+
+/* Footer */
+
+.hawk-footer {
+    padding: 25px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    color: var(--hawk-grey);
+    font-size: 1rem;
+}
+
+.hawk-footer-title {
+    margin: 0 0 4px;
+    font-weight: 500;
+}
+
+.hawk-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hawk-footer-links li {
+    display: flex;
+}
+
+.hawk-footer-links li:not(:last-child)::after {
+    content: "|";
+    margin-inline: 0.75rem;
+}
+
+.hawk-footer a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.hawk-footer a:hover {
+    color: var(--hawk-blue);
+}
+
+/* Desktop: card at the lower right, footer as a bar over the full page width */
+
+@media (min-width: 768px) {
+    .pf-v5-c-login__container {
+        padding-top: 40px;
+        padding-bottom: var(--hawk-footer-height);
+    }
+
+    /* Out of the flow, so tall cards can use the space next to the logo */
+    .pf-v5-c-login__header {
+        position: absolute;
+        inset: 0 auto auto 0;
+        padding: 60px;
+    }
+
+    #kc-header-wrapper a {
+        height: 60px;
+    }
+
+    .pf-v5-c-login__main {
+        width: 450px;
+        margin: auto 60px 40px auto;
+        border-radius: 40px;
+    }
+
+    .pf-v5-c-login__main-header {
+        padding: 40px 40px 16px;
+    }
+
+    .pf-v5-c-login__main-body {
+        padding: 8px 40px 40px;
+    }
+
+    .hawk-footer {
+        position: absolute;
+        inset: auto 0 0;
+        min-height: var(--hawk-footer-height);
+        padding-inline: 60px;
+        border-top: 0;
+    }
+}
+
+@media (min-width: 1301px) {
+    #kc-header-wrapper a {
+        height: 85px;
+    }
+}

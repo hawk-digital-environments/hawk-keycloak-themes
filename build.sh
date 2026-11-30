@@ -57,7 +57,7 @@ function createTarball() {
   local tarball_name="${theme}-theme.tar.gz"
 
   # Create tarball
-  tar -czf "${tarball_name}" -C "$(dirname "${theme_dir}")" "$(basename "${theme_dir}")"
+  tar --exclude=".DS_Store" -czf "${tarball_name}" -C "$(dirname "${theme_dir}")" "$(basename "${theme_dir}")"
 
   echo "Created tarball: ${tarball_name}"
 }
@@ -74,6 +74,16 @@ function makeTheme() {
   fi
 }
 
+# For themes that do not use the _shared templates: their sources are complete, so they only get packaged
+function packageStandaloneTheme() {
+  local theme="$1"
+
+  if [[ "${create_tarball}" == true ]]; then
+    createTarball "${theme}"
+  fi
+}
+
 npmInstall "${shared_dir}"
 makeTheme handson
 makeTheme hawk
+packageStandaloneTheme hawk_v2
