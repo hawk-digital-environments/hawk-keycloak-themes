@@ -1,0 +1,603 @@
+/* HAWK look for the keycloak.v2 login theme.
+   Only restyles the stock markup, see footer.ftl for the single template override. */
+
+@font-face {
+    font-family: "Fira Sans";
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/fira-sans-400.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Fira Sans";
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/fira-sans-500.woff2") format("woff2");
+}
+
+:root {
+    --hawk-blue: #2f2abf;
+    --hawk-blue-dark: #262299;
+    --hawk-grey: #575756;
+    --hawk-line: #8a8a89; /* darker than HAWK's #ababab for 3:1 contrast on white */
+    --hawk-error: #c50f0f;
+    --hawk-footer-height: 6.5rem;
+    --hawk-page-gap: 40px; /* around the card on desktop */
+
+    /* Spacing scale: within a field, between related parts, between groups, between sections */
+    --hawk-space-s: 6px;
+    --hawk-space-m: 12px;
+    --hawk-space-l: 20px;
+    --hawk-space-xl: 24px;
+    --hawk-space-title: 8px; /* title to the text below it */
+
+    --pf-v5-global--FontFamily--text: "Fira Sans", sans-serif;
+    --pf-v5-global--FontFamily--heading: "Fira Sans", sans-serif;
+    --pf-v5-global--FontWeight--bold: 500;
+    --pf-v5-global--Color--100: var(--hawk-grey);
+    --pf-v5-global--Color--200: var(--hawk-grey);
+    --pf-v5-global--primary-color--100: var(--hawk-blue);
+    --pf-v5-global--primary-color--200: var(--hawk-blue-dark);
+    --pf-v5-global--link--Color: var(--hawk-blue);
+    --pf-v5-global--link--Color--hover: var(--hawk-blue-dark);
+    --pf-v5-global--danger-color--100: var(--hawk-error);
+}
+
+/* Page background */
+
+.login-pf body {
+    background: var(--hawk-blue);
+    font-family: "Fira Sans", sans-serif;
+}
+
+.login-pf body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("../img/background.jpg") center / cover no-repeat;
+    filter: saturate(0%) opacity(25%);
+}
+
+/* Page layout, mobile first: logo on top, card and footer flush with the bottom */
+
+.pf-v5-c-login {
+    position: relative;
+    display: block;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0;
+    background: none;
+}
+
+.pf-v5-c-login__container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+.pf-v5-c-login__header {
+    padding: 25px;
+    margin: 0;
+}
+
+#kc-header-wrapper {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    letter-spacing: 0;
+}
+
+#kc-header-wrapper a {
+    display: block;
+    height: 50px;
+    aspect-ratio: 380 / 173;
+    background: url("../img/logo-hawk.png") left center / contain no-repeat;
+    overflow: hidden;
+    text-indent: 110%;
+    white-space: nowrap;
+}
+
+#kc-header-wrapper a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.pf-v5-c-login__main {
+    position: static;
+    width: 100%;
+    margin: auto 0 0;
+    background: #fff;
+    color: var(--hawk-grey);
+    border-radius: 40px 40px 0 0;
+    box-shadow: none;
+}
+
+.pf-v5-c-login__main-header {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--hawk-space-m);
+    padding: 24px 25px 0;
+    border-top: 0;
+}
+
+.pf-v5-c-login__main-header .pf-v5-c-title {
+    width: 100%;
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--hawk-grey);
+    text-align: start;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+
+.pf-v5-c-login__main-header-utilities {
+    width: 100%;
+    margin: 0;
+}
+
+.pf-v5-c-login__main-body {
+    padding: var(--hawk-space-title) 25px 32px;
+}
+
+/* The social provider list reuses the body class inside the card body */
+#kc-social-providers .pf-v5-c-login__main-body {
+    padding-top: 0;
+}
+
+/* Form controls */
+
+.pf-v5-c-form__label-text {
+    color: var(--hawk-grey);
+}
+
+.pf-v5-c-form-control {
+    --pf-v5-c-form-control--before--BorderWidth: 0;
+    --pf-v5-c-form-control--after--BorderWidth: 0;
+    min-height: 44px;
+    border: 1px solid var(--hawk-line);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after {
+    display: none;
+}
+
+.pf-v5-c-form-control > :is(input, select, textarea) {
+    min-height: 42px;
+    padding-inline: 14px;
+    font-size: 1rem;
+    color: var(--hawk-grey);
+    border-radius: 10px;
+}
+
+.pf-v5-c-form-control > :is(input, select, textarea):focus-visible {
+    outline: none;
+}
+
+.pf-v5-c-form-control:focus-within {
+    border-color: var(--hawk-blue);
+    outline: 2px solid var(--hawk-blue);
+    outline-offset: 0;
+}
+
+.pf-v5-c-form-control.pf-m-error {
+    border-color: var(--hawk-error);
+}
+
+/* Status icons sit on the line of single-line fields, textareas keep them at the top */
+.pf-v5-c-form-control > :is(input, select) ~ .pf-v5-c-form-control__utilities {
+    align-self: center;
+}
+
+.pf-v5-c-form-control > :is(input, select) ~ .pf-v5-c-form-control__utilities > .pf-v5-c-form-control__icon {
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+/* Password field and its visibility button share one outline */
+.pf-v5-c-input-group {
+    border-radius: 10px;
+}
+
+.pf-v5-c-input-group:focus-within {
+    outline: 2px solid var(--hawk-blue);
+}
+
+.pf-v5-c-input-group .pf-v5-c-form-control:focus-within {
+    outline: none;
+}
+
+.pf-v5-c-input-group:focus-within :is(.pf-v5-c-form-control, .pf-v5-c-button.pf-m-control) {
+    border-color: var(--hawk-blue);
+}
+
+.pf-v5-c-input-group__item.pf-m-fill:not(:last-child) .pf-v5-c-form-control {
+    border-inline-end: 0;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control {
+    min-height: 44px;
+    border: 1px solid var(--hawk-line);
+    border-inline-start: 0;
+    border-radius: 0;
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+    color: var(--hawk-grey);
+}
+
+.pf-v5-c-button.pf-m-control::after {
+    display: none;
+}
+
+.pf-v5-c-button {
+    border-radius: 8px;
+}
+
+.pf-v5-c-button::after {
+    border-radius: 8px;
+}
+
+.pf-v5-c-button:is(.pf-m-primary, .pf-m-secondary, .pf-m-tertiary) {
+    min-height: 44px;
+    font-size: 1rem;
+}
+
+.pf-v5-c-button:focus-visible,
+.hawk-footer a:focus-visible,
+.pf-v5-c-login__main a:focus-visible {
+    outline: 2px solid var(--hawk-blue);
+    outline-offset: 2px;
+}
+
+/* Ring inside the field. Drawn separately, because the button itself is only rounded on its outer side. */
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control:focus-visible {
+    position: relative;
+    outline: none;
+}
+
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control:focus-visible::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 2px solid var(--hawk-blue);
+    border-radius: 6px;
+}
+
+/* Language menu: a quiet line above the title, so the title leads the card */
+
+.pf-v5-c-login__main-header-utilities .pf-v5-c-form-control {
+    display: inline-grid;
+    width: auto;
+    min-height: 32px;
+    border: 0;
+    border-radius: 4px;
+    color: var(--hawk-grey);
+}
+
+.pf-v5-c-login__main-header-utilities .pf-v5-c-form-control > select {
+    field-sizing: content;
+    min-height: 32px;
+    padding: 0 20px 0 0;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.pf-v5-c-login__main-header-utilities .pf-v5-c-form-control:focus-within {
+    outline-offset: 2px;
+}
+
+.pf-v5-c-login__main-header-utilities .pf-v5-c-form-control:hover > * {
+    color: var(--hawk-blue);
+}
+
+.pf-v5-c-login__main-header-utilities .pf-v5-c-form-control__utilities {
+    align-self: center;
+    padding: 0;
+}
+
+.pf-v5-c-login__main-header-utilities .pf-v5-c-form-control__toggle-icon {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    color: inherit;
+}
+
+/* Notices: same inset, corners and distance as the fields around them */
+
+.pf-v5-c-alert.pf-m-inline {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: var(--hawk-space-l) !important;
+    padding: 12px 15px; /* field border and inset */
+    border: 0;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.pf-v5-c-alert__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 1.5em; /* first line of the text */
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+}
+
+.pf-v5-c-alert__icon .fa-fw {
+    width: 1em;
+}
+
+.pf-v5-c-alert__title {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    line-height: inherit;
+    overflow-wrap: anywhere;
+}
+
+/* Spacing, the !important ones override PatternFly utility classes */
+
+.pf-v5-c-form {
+    gap: var(--hawk-space-l);
+}
+
+/* Text belongs to the title above it, a form, alert or list of steps starts a group of its own */
+.pf-v5-c-login__main-body > :is(.pf-v5-c-form, #kc-form, #kc-totp-settings, .pf-v5-c-alert):first-child {
+    margin-top: calc(var(--hawk-space-l) - var(--hawk-space-title));
+}
+
+.pf-v5-c-login__main-body > .pf-v5-u-mb-md-on-md,
+#kc-totp-settings {
+    margin-bottom: var(--hawk-space-l) !important;
+}
+
+/* The label is laid out differently in the OTP setup */
+div.pf-v5-c-form__label {
+    padding-bottom: var(--hawk-space-s);
+}
+
+/* On the items, because Keycloak also renders empty helper rows */
+.pf-v5-c-form__helper-text {
+    margin-top: 0;
+}
+
+.pf-v5-c-form__helper-text .pf-v5-c-helper-text > * {
+    margin-top: var(--hawk-space-s);
+}
+
+/* Errors that Keycloak renders without the helper row (OTP setup, terms), styled like the others */
+span.kc-feedback-text[id^="input-error-"] {
+    display: block;
+    margin-top: var(--hawk-space-s);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--pf-v5-global--danger-color--200);
+}
+
+/* Adds up with the gap above to the section spacing */
+.pf-v5-c-form__actions {
+    gap: var(--hawk-space-m);
+    margin: 0;
+    padding-top: calc(var(--hawk-space-xl) - var(--hawk-space-l)) !important;
+}
+
+.pf-v5-c-form__actions > * {
+    flex: 1 1 0;
+    margin: 0;
+    padding-inline: 12px;
+}
+
+.kc-login-divider {
+    margin-block: var(--hawk-space-l);
+}
+
+#kc-totp-supported-apps {
+    margin: 4px 0 0;
+    padding: 0;
+}
+
+#kc-totp-supported-apps > li {
+    margin: 0;
+    padding: 0;
+}
+
+/* Centered in the card instead of the indented list item */
+#kc-totp-settings .kc-qr-code {
+    margin-inline-start: calc(-1 * var(--pf-v5-c-list--PaddingLeft));
+}
+
+#kc-totp-settings > li + li {
+    margin-top: var(--hawk-space-m);
+}
+
+#kc-totp-settings > li > p + p,
+.kc-qr-code {
+    margin-top: var(--hawk-space-s) !important;
+}
+
+.kc-qr-code {
+    gap: var(--hawk-space-s);
+}
+
+/* Two labels do not fit next to each other on phones */
+@media (max-width: 479px) {
+    .pf-v5-c-form__actions {
+        flex-direction: column;
+    }
+
+    .pf-v5-c-form__actions > * {
+        flex: none;
+    }
+}
+
+/* Opens to the left below the button, the stock position is outside of the card */
+.kc-login-tooltip .kc-tooltip-text {
+    inset: calc(100% + 6px) 0 auto auto;
+    z-index: 1;
+}
+
+.kc-login-tooltip .kc-tooltip-text::after {
+    display: none;
+}
+
+/* Footer */
+
+.hawk-footer {
+    padding: 25px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    color: var(--hawk-grey);
+    font-size: 1rem;
+}
+
+.hawk-footer-title {
+    margin: 0 0 4px;
+    font-weight: 500;
+}
+
+.hawk-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hawk-footer-links li {
+    display: flex;
+}
+
+.hawk-footer-links li:not(:last-child)::after {
+    content: "|";
+    margin-inline: 0.75rem;
+}
+
+.hawk-footer a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.hawk-footer a:hover {
+    color: var(--hawk-blue);
+}
+
+/* Desktop: card at the lower right, footer as a bar over the full page width */
+
+@media (min-width: 768px) {
+    .pf-v5-c-login__container {
+        padding-top: var(--hawk-page-gap);
+        padding-bottom: var(--hawk-footer-height);
+    }
+
+    /* Out of the flow, so tall cards can use the space next to the logo */
+    .pf-v5-c-login__header {
+        position: absolute;
+        inset: 0 auto auto 0;
+        padding: 60px;
+    }
+
+    #kc-header-wrapper a {
+        height: 60px;
+    }
+
+    .pf-v5-c-login__main {
+        width: 450px;
+        margin: auto 60px var(--hawk-page-gap) auto;
+        border-radius: 40px;
+    }
+
+    .pf-v5-c-login__main-header {
+        padding: 32px 40px 0;
+    }
+
+    .pf-v5-c-login__main-body {
+        padding: var(--hawk-space-title) 40px 40px;
+    }
+
+    .hawk-footer {
+        position: absolute;
+        inset: auto 0 0;
+        min-height: var(--hawk-footer-height);
+        padding-inline: 60px;
+        border-top: 0;
+    }
+}
+
+/* Keep the card and footer inside the viewport, long content scrolls inside the card.
+   Phones and very low windows keep normal page scrolling, there is no room for a nested scroller. */
+
+@media (min-width: 768px) and (min-height: 600px) {
+    .pf-v5-c-login__main {
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100vh - var(--hawk-footer-height) - 2 * var(--hawk-page-gap));
+        max-height: calc(100dvh - var(--hawk-footer-height) - 2 * var(--hawk-page-gap));
+        overflow: hidden; /* rounds off the scrolling body, the absolute footer is not affected */
+    }
+
+    .pf-v5-c-login__main-header {
+        flex: none;
+    }
+
+    .pf-v5-c-login__main > .pf-v5-c-login__main-body {
+        flex: 0 1 auto;
+        min-height: 0;
+        overflow: hidden auto;
+        --hawk-fade: var(--hawk-space-title);
+        /* Fades content out at the cut edges, at rest the fades only cover the padding */
+        scroll-padding-block: var(--hawk-space-title) 40px;
+        -webkit-mask-image: linear-gradient(transparent, #000 var(--hawk-fade), #000 calc(100% - 40px), transparent);
+        mask-image: linear-gradient(transparent, #000 var(--hawk-fade), #000 calc(100% - 40px), transparent);
+    }
+}
+
+/* Once scrolled, a longer fade keeps content clear of the title (where supported) */
+@property --hawk-fade {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 8px;
+}
+
+@keyframes hawk-fade {
+    from { --hawk-fade: 8px; }
+    to { --hawk-fade: 28px; }
+}
+
+@supports (animation-timeline: scroll(self)) {
+    @media (min-width: 768px) and (min-height: 600px) {
+        .pf-v5-c-login__main > .pf-v5-c-login__main-body {
+            animation: hawk-fade linear both;
+            animation-timeline: scroll(self);
+            animation-range: 0 28px;
+        }
+    }
+}
+
+/* With enough height the card keeps the same distance to all edges as the logo */
+@media (min-width: 768px) and (min-height: 760px) {
+    :root {
+        --hawk-page-gap: 60px;
+    }
+}
+
+@media (min-width: 1301px) {
+    #kc-header-wrapper a {
+        height: 85px;
+    }
+}
